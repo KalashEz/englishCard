@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточки для запоминания английских слов</title>
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Учим английские слова</h1>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number" id="totalWords">0</div>
+                <div class="stat-label">Всего слов</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="learnedWords">0</div>
+                <div class="stat-label">Выучено</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number" id="accuracy">0%</div>
+                <div class="stat-label">Точность</div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="card" id="card">
+                <div class="card-front">
+                    <div class="word" id="wordDisplay">Слово</div>
+                    <div class="hint">Нажмите "Ответ" для перевода</div>
+                </div>
+                <div class="card-back">
+                    <div class="translation" id="translationDisplay">Перевод</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-dont" onclick="markUnknown()"> Не знаю</button>
+            <button class="btn btn-show" onclick="showAnswer()"> Ответ</button>
+            <button class="btn btn-know" onclick="markKnown()"> Знаю</button>
+            <button class="btn btn-add" onclick="openAddModal()"> Добавить Слово</button>
+            <button class="btn btn-reset" onclick="resetProgress()"> Сбросить</button>
+        </div>
+    </div>
+
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <h2>Добавить слово</h2>
+            <div class="input-group">
+                <label>Английское слово</label>
+                <input type="text" id="newWord" placeholder="apple">
+            </div>
+            <div class="input-group">
+                <label>Перевод</label>
+                <input type="text" id="newTranslation" placeholder="яблоко">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" onclick="closeAddModal()">Отмена</button>
+                <button class="btn btn-know" onclick="addWord()">Добавить</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
